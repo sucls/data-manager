@@ -1,0 +1,25 @@
+spring:
+  devtools:
+    restart:
+      quiet-period: 999
+  main:
+    web-application-type: servlet
+    allow-bean-definition-overriding: false
+  application:
+    name: web-simple
+  profiles:
+    active: dev
+  thymeleaf:
+    prefix: classpath:/templates/html/
+    suffix: .html
+    cache: false
+server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/x-protobuf
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

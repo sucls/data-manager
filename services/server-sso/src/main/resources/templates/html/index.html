@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" th:href="@{/static/favicon.ico}" type="image/x-icon" />
+    <title th:text="${appTitle} ?: '统一身份认证'">统一身份认证</title>
+    <link rel="stylesheet" th:href="@{/static/css/login.css}" />
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="page-card" style="text-align: center;">
+        <div class="brand-logo" style="margin-bottom: 20px;">
+            <svg width="56" height="56" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="12" fill="#0068ff" />
+                <path
+                    d="M24 12c-3.3 0-6 2.7-6 6v2h-2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-2c0-3.3-2.7-6-6-6zm-2 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4v-2zm2 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
+                    fill="white"
+                />
+            </svg>
+        </div>
+        <h1 th:text="统一身份认证平台">统一身份认证平台</h1>
+        <p>
+            安全、便捷的统一身份认证与单点登录服务。<br />
+            请使用您的账号登录以继续访问授权应用。
+        </p>
+
+        <div class="index-actions">
+            <a class="btn btn-primary" th:href="@{/login}" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">立即登录</a>
+            <a class="btn btn-default" href="#" onclick="alert('请联系管理员开通账号')" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">联系管理员</a>
+        </div>
+
+        <p class="hint">
+            &copy; 2024 用户认证中心
+        </p>
+    </div>
+</div>
+</body>
+</html>

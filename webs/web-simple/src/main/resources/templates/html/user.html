@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户信息</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}" />
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="page-card" style="max-width: 640px;">
+        <h2>当前登录用户</h2>
+
+        <div class="info-list" style="margin: 20px 0;">
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>客户端</span>
+                <span class="text-primary-blue" th:text="${clientId}">web-simple</span>
+            </div>
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>用户名</span>
+                <span class="text-primary-blue" th:text="${name} ?: ${sub}">user</span>
+            </div>
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>Subject</span>
+                <span class="text-primary-blue" th:text="${sub}">sub</span>
+            </div>
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>邮箱</span>
+                <span class="text-primary-blue" th:text="${email} ?: '未获取'"></span>
+            </div>
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>手机</span>
+                <span class="text-primary-blue" th:text="${phone} ?: '未获取'"></span>
+            </div>
+            <div class="scope-item" style="justify-content: space-between;">
+                <span>权限</span>
+                <span class="text-primary-blue" th:text="${authorities} ?: '无'"></span>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="callBaseBtn">调用 base 服务</button>
+            <a class="btn btn-default" th:href="@{/logout}" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">退出登录</a>
+        </div>
+
+        <div id="baseResult" class="scope-item" style="margin-top: 20px; display: none; background: #f0f5ff; white-space: pre-wrap; font-family: monospace; font-size: 13px;"></div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('callBaseBtn').addEventListener('click', function () {
+        var resultEl = document.getElementById('baseResult');
+        resultEl.style.display = 'block';
+        resultEl.textContent = '请求中...';
+
+        fetch('/api/base/config/getConfig?name=appTitle')
+            .then(function (res) {
+                if (!res.ok) {
+                    throw new Error('HTTP ' + res.status);
+                }
+                return res.json();
+            })
+            .then(function (data) {
+                resultEl.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(function (err) {
+                resultEl.textContent = '调用失败：' + err.message;
+            });
+    });
+</script>
+</body>
+</html>

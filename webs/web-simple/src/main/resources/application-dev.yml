@@ -1,0 +1,86 @@
+server:
+  port: 8080
+  tomcat:
+    uri-encoding: UTF-8
+    threads:
+      max: 50
+  servlet:
+    session:
+      cookie:
+        name: ${spring.application.name}-SESSIONID
+
+spring:
+  application:
+    name: web-simple
+  main:
+    web-application-type: servlet
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      database: ${REDIS_DATABASE}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+  session:
+    redis:
+      namespace: spring:web-redis-session
+    timeout: 300m
+  security:
+    oauth2:
+      client:
+        registration:
+          web-simple:
+            provider: spring
+            client-name: ${spring.application.name}
+            client-id: ${spring.application.name}
+            client-secret: ${spring.application.name}
+#            client-authentication-method: none
+            authorization-grant-type: authorization_code
+#            redirect-uri: "{baseScheme}://{baseHost}{basePort}{basePath}/authorized/{registrationId}"
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+              - phone
+        provider:
+          spring:
+            authorization-uri: "http://${REAL_SSO_IP:127.0.0.1}:${REAL_SSO_PORT:9000}/oauth2/authorize"
+#            token-uri: "http://127.0.0.1:9000/oauth2/token"
+#            user-info-uri: "http://127.0.0.1:9000/userinfo"
+#            jwk-set-uri: "http://127.0.0.1:9000/oauth2/jwks"
+            issuer-uri: "http://127.0.0.1:9000"
+            user-name-attribute: sub
+    user:
+      name: admin
+      password: admin
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      server:
+        webmvc:
+          default-filters: # 和routes是同级的
+            - name: Retry
+              args:
+                retries: 3
+                series: BAD_GATEWAY
+          routes:
+            - id: server-base
+              uri: lb://server-base
+              predicates:
+                - Path=/api/base/**
+              filters:
+                - RewritePath=/api/base/(?<segment>.*), /$\{segment}
+                - TokenRelay=
+            - id: server-sso
+              uri: lb://server-sso
+              predicates:
+                - Path=/sso/**
+                - Path=/oauth2/**,/login,/logout,/.well-known/**
+              filters:
+                - RewritePath=/sso/(?<segment>.*), /$\{segment}
+
+logging:
+  level:
+    org.springframework.security: trace

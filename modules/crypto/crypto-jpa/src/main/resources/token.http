@@ -1,0 +1,10 @@
+### 获取token
+POST http://10.15.16.108:1390/mp/ccsp/auth/app/vi/token
+Content-Type: application/json
+#X-SW-Authorization-TenantCode: tjj_szhpt
+#X-SW-Authorization-AppCode: tjj_szhpt
+
+{
+  "username": "tjj_szhpt@tjj_szhpt",
+  "password": "kLIN2bXIf2U"
+}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" th:href="@{/static/favicon.ico}" type="image/x-icon" />
+    <title th:text="${appTitle} ?: '数据管理'">数据管理</title>
+    <link rel="stylesheet" th:href="@{/static/css/login.css}" />
+  </head>
+  <body>
+    <div class="login-container">
+      <!-- Left: Brand Panel -->
+      <div class="login-brand">
+        <div class="brand-overlay"></div>
+        <div class="brand-content">
+          <div class="brand-logo">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect
+                width="48"
+                height="48"
+                rx="12"
+                fill="white"
+                fill-opacity=".15"
+              />
+              <path
+                d="M24 12c-3.3 0-6 2.7-6 6v2h-2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-2c0-3.3-2.7-6-6-6zm-2 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4v-2zm2 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
+                fill="white"
+              />
+            </svg>
+          </div>
+          <h1 class="brand-title" th:text="${appTitle} ?: '数据管理'">数据管理</h1>
+          <p class="brand-subtitle">统一身份认证登录</p>
+          <div class="brand-illustration">
+            <svg width="400" height="320" viewBox="0 0 400 320" fill="none">
+              <circle cx="80" cy="60" r="40" fill="white" fill-opacity=".08" />
+              <circle
+                cx="320"
+                cy="250"
+                r="60"
+                fill="white"
+                fill-opacity=".06"
+              />
+              <circle
+                cx="200"
+                cy="280"
+                r="30"
+                fill="white"
+                fill-opacity=".05"
+              />
+              <circle cx="340" cy="80" r="20" fill="white" fill-opacity=".1" />
+              <rect
+                x="100"
+                y="180"
+                width="30"
+                height="80"
+                rx="4"
+                fill="white"
+                fill-opacity=".6"
+              />
+              <rect
+                x="150"
+                y="140"
+                width="30"
+                height="120"
+                rx="4"
+                fill="white"
+                fill-opacity=".8"
+              />
+              <rect
+                x="200"
+                y="100"
+                width="30"
+                height="160"
+                rx="4"
+                fill="white"
+                fill-opacity=".9"
+              />
+              <rect
+                x="250"
+                y="130"
+                width="30"
+                height="130"
+                rx="4"
+                fill="white"
+                fill-opacity=".7"
+              />
+              <rect
+                x="300"
+                y="160"
+                width="30"
+                height="100"
+                rx="4"
+                fill="white"
+                fill-opacity=".5"
+              />
+              <path
+                d="M100 220l50-40 50-20 50 10 50 30"
+                stroke="white"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-opacity=".8"
+                fill="none"
+              />
+              <circle cx="200" cy="160" r="6" fill="white" fill-opacity="1" />
+              <line
+                x1="80"
+                y1="100"
+                x2="340"
+                y2="100"
+                stroke="white"
+                stroke-opacity=".08"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+              />
+              <line
+                x1="80"
+                y1="150"
+                x2="340"
+                y2="150"
+                stroke="white"
+                stroke-opacity=".08"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+              />
+              <line
+                x1="80"
+                y1="200"
+                x2="340"
+                y2="200"
+                stroke="white"
+                stroke-opacity=".08"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+              />
+              <line
+                x1="80"
+                y1="250"
+                x2="340"
+                y2="250"
+                stroke="white"
+                stroke-opacity=".08"
+                stroke-width="1"
+                stroke-dasharray="4 4"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="brand-footer">
+          <span>&copy; 2024 Moka. All rights reserved.</span>
+        </div>
+      </div>
+
+      <!-- Right: Login Form Panel -->
+      <div class="login-form-panel">
+        <div class="login-form-wrapper">
+          <div class="login-form-header">
+            <div class="login-mobile-logo">
+              <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="12" fill="#0068ff" />
+                <path
+                  d="M24 12c-3.3 0-6 2.7-6 6v2h-2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-2c0-3.3-2.7-6-6-6zm-2 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4v-2zm2 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
+                  fill="white"
+                />
+              </svg>
+            </div>
+            <h2 class="form-title">欢迎登录</h2>
+            <p class="form-subtitle" th:text="${appTitle} ?: '数据管理系统'">数据管理系统</p>
+          </div>
+
+          <form
+            class="login-form"
+            id="loginForm"
+            th:action="@{/login}"
+            method="post"
+            onsubmit="return handleLogin(event);"
+          >
+            <input
+              type="hidden"
+              th:if="${_csrf != null}"
+              th:name="${_csrf.parameterName}"
+              th:value="${_csrf.token}"
+            />
+            <input
+              type="hidden"
+              id="publicKey"
+              th:if="${encryptPassword}"
+              th:value="${publicKey}"
+            />
+
+            <div
+              class="form-error"
+              id="errorMsg"
+              th:class="${session.loginErrorMessage != null} ? 'form-error show' : 'form-error'"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle
+                  cx="8"
+                  cy="8"
+                  r="7"
+                  stroke="#e54545"
+                  stroke-width="1.5"
+                />
+                <line
+                  x1="8"
+                  y1="5"
+                  x2="8"
+                  y2="9"
+                  stroke="#e54545"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="8" cy="11" r=".8" fill="#e54545" />
+              </svg>
+              <span id="errorText" th:text="${session.loginErrorMessage} ?: '请输入用户名'">请输入用户名</span>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 10c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="username"
+                  name="username"
+                  autocomplete="username"
+                  required
+                />
+                <label class="input-label">用户名</label>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M15 8V6c0-2.76-2.24-5-5-5S5 3.24 5 6v2H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2h-1zM10 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM7 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H7z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="password"
+                  class="form-input"
+                  id="password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <label class="input-label">密码</label>
+                <button
+                  type="button"
+                  class="password-toggle"
+                  onclick="togglePwd(this)"
+                  tabindex="-1"
+                  aria-label="切换密码可见性"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4C5.73 4 2.07 6.78 0 10c2.07 3.22 5.73 6 10 6s7.93-2.78 10-6c-2.07-3.22-5.73-6-10-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Captcha -->
+            <div class="form-group form-group-captcha">
+              <div class="input-wrapper captcha-wrapper">
+                <span class="input-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 9h10V7H7v2zm0 4h6v-2H7v2zm0 4h8v-2H7v2z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="vcode"
+                  name="vcode"
+                  autocomplete="off"
+                  maxlength="6"
+                />
+                <label class="input-label">验证码</label>
+              </div>
+              <div
+                class="captcha-image"
+                id="captchaBox"
+                onclick="refreshCaptcha(this)"
+                title="点击刷新验证码"
+              >
+                <div class="captcha-placeholder">
+                  <span class="captcha-text" id="captchaText">A8K2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Options -->
+            <div class="form-options">
+              <label class="checkbox-wrapper">
+                <input type="checkbox" name="remember-me" />
+                <span class="checkbox-mark">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M10 3L4.5 8.5 2 6"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="checkbox-label">记住我</span>
+              </label>
+              <a
+                href="#"
+                class="forgot-link"
+                onclick="alert('请联系管理员重置密码')"
+                >忘记密码?</a
+              >
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group form-submit">
+              <button type="submit" class="login-btn" id="loginBtn">
+                <span class="btn-text">登 录</span>
+                <span class="btn-loader">
+                  <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="8"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-dasharray="30 10"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <div class="login-footer-links">
+            <span>还没有账号?</span>
+            <a href="#" onclick="alert('请联系管理员开通账号')">联系管理员</a>
+          </div>
+        </div>
+
+        <div class="login-footer-mobile">
+          <span>&copy; 2024 All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+
+    <script th:if="${encryptPassword}" th:src="@{/static/js/lib/jsencrypt.min.js}"></script>
+    <script th:src="@{/static/js/login.js}"></script>
+  </body>
+</html>

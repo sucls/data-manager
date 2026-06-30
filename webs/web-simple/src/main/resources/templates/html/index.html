@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" th:href="@{/favicon.ico}" type="image/x-icon" />
+    <title th:text="${appTitle} ?: '数据管理中心'">数据管理中心</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}" />
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="page-card" style="text-align: center;">
+        <div class="brand-logo" style="margin-bottom: 20px;">
+            <svg width="56" height="56" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="12" fill="#0068ff" />
+                <path
+                    d="M24 12c-3.3 0-6 2.7-6 6v2h-2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-2c0-3.3-2.7-6-6-6zm-2 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4v-2zm2 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
+                    fill="white"
+                />
+            </svg>
+        </div>
+        <h1 th:text="${appTitle} ?: '数据管理中心'">数据管理中心</h1>
+        <p>
+            统一的微服务入口与示例 Web 应用。<br />
+            登录后可查看当前用户信息并调用后端服务。
+        </p>
+
+        <div class="index-actions">
+            <a class="btn btn-primary" th:href="@{/user}" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">进入系统</a>
+            <a class="btn btn-default" th:href="@{/login}" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">立即登录</a>
+        </div>
+
+        <p class="hint">
+            &copy; 2024 数据管理中心
+        </p>
+    </div>
+</div>
+</body>
+</html>
