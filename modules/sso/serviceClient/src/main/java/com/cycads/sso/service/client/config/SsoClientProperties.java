@@ -34,12 +34,12 @@ public class SsoClientProperties {
     /**
      * 客户端id
      */
-    private String clientId;
+    private String clientId = "app-client";
 
     /**
      * 客户端密码
      */
-    private String clientSecret;
+    private String clientSecret = "app-client";
 
     /**
      * 重定向地址

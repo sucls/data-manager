@@ -28,6 +28,8 @@ spring:
   quartz:
     jdbc:
       platform: postgres
+      # fixme
+      initialize-schema: never
     job-store-type: jdbc
     auto-startup: true
     overwrite-existing-jobs: true
