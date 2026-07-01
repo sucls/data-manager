@@ -1,17 +1,16 @@
 package com.cycads.common.core.exception;
 
-import com.cycads.common.core.Constants;
+import com.cycads.common.core.constant.ResponseStatus;
 import com.cycads.common.core.dataobj.Message;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.context.MessageSource;
 import org.springframework.context.NoSuchMessageException;
 import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 
 import java.util.Locale;
 
-public class BusException extends NestedRuntimeException implements ExceptionMessage {
+public class BusException extends RuntimeException implements ExceptionMessage {
 
     private static final long serialVersionUID = 9169882688334906818L;
     @Getter
@@ -24,11 +23,11 @@ public class BusException extends NestedRuntimeException implements ExceptionMes
     private String i18nKey;
 
     public BusException(String msg) {
-        this(Constants.ERROR_DEFAULT_CODE, msg);
+        this(ResponseStatus.FAIL.code(), msg);
     }
 
     private BusException(String i18nKey, String[] args) {
-        this(Constants.ERROR_DEFAULT_CODE, i18nKey, args);
+        this(ResponseStatus.FAIL.code(), i18nKey, args);
     }
 
     public BusException(String code, String i18nKey, String[] args) {
@@ -43,7 +42,7 @@ public class BusException extends NestedRuntimeException implements ExceptionMes
     }
 
     public BusException(String msg, Throwable cause) {
-        this(Constants.ERROR_DEFAULT_CODE, msg, cause);
+        this(ResponseStatus.FAIL.code(), msg, cause);
     }
 
     public BusException(String code, String msg, Throwable cause) {

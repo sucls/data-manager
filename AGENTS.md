@@ -56,14 +56,14 @@ data-manager/
 顶层 POM：`modules/pom.xml`（`data-manager-parent`），聚合 7 个分组：
 
 - **common**：公共基础设施
-  - `common-core`：异常、常量、消息对象等
+  - `common-core`：异常、常量、消息对象、ORM 查询模型（Condition/Pager/Order）
   - `common-domain`：`BaseDomain`、`Domain`、`ITreeNode` 等基类
-  - `common-base`：ORM 查询对象、分页、仓储接口契约
-  - `common-baseImpl`：`BaseController`、`BaseRepository`、`BaseServiceImpl`
-  - `common-jackson`：自定义 Jackson 序列化
+  - `common-crud`：CRUD 查询对象、分页、仓储接口契约
+  - `common-crudImpl`：`BaseController`、`BaseRepository`、`BaseServiceImpl`
+  - `common-serializer`：自定义 Jackson 序列化
   - `common-service`：统一响应包装 / 全局异常处理
-  - `common-jpa`：JPA 审计、自定义 `@Comment` 列注释扩展
-  - `common-remote-proxy`：基于 `smiley-http-proxy-servlet` 的 HTTP 代理
+  - `common-jpa`：JPA 审计、AuditorResolver SPI、自定义 `@Comment` 列注释扩展
+  - `common-proxy`：基于 `smiley-http-proxy-servlet` 的 HTTP 代理
 
 - **auth**：身份认证与数据权限
   - `auth-identity` / `auth-identityImpl`：用户、角色、菜单、ABAC 权限
@@ -120,7 +120,7 @@ mvn clean install
 mvn clean install -DskipTests
 
 # 单独安装某个子模块（需先安装其依赖）
-mvn -pl modules/common/base install -am
+mvn -pl modules/common/crud install -am
 
 # 启动某个服务（开发调试）
 mvn -pl services/server-registry spring-boot:run
@@ -141,7 +141,7 @@ java -jar services/server-sso/target/server-sso-1.0.0-SNAPSHOT.jar
 
 - 测试框架：JUnit Jupiter（JUnit 5），由 `modules/pom.xml` 统一引入 `spring-boot-starter-test` 与 `junit-jupiter`。
 - 当前测试覆盖率**极低**，仅发现两个测试类：
-  - `modules/common/baseImpl/src/test/java/com/cycads/common/base/orm/DaoHelperTest.java`（实际为带 `main` 方法的临时验证类）
+  - `modules/common/crudImpl/src/test/java/com/cycads/common/base/orm/DaoHelperTest.java`（实际为带 `main` 方法的临时验证类）
   - `modules/job/quartzImpl/src/test/java/com/gw/job/quartz/test/QuartzTests.java`（空类）
 
 ```bash
@@ -149,7 +149,7 @@ java -jar services/server-sso/target/server-sso-1.0.0-SNAPSHOT.jar
 mvn test
 
 # 运行单个模块测试
-mvn -pl modules/common/baseImpl test
+mvn -pl modules/common/crudImpl test
 ```
 
 ---

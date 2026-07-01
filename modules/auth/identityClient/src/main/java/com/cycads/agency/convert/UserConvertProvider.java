@@ -3,7 +3,7 @@ package com.cycads.agency.convert;
 import com.cycads.base.auth.constant.IdentityConstants;
 import com.cycads.base.auth.entity.User;
 import com.cycads.common.core.serializer.ConvertItem;
-import com.cycads.common.jackson.support.CacheItemConvertAdapter;
+import com.cycads.common.serializer.jackson.support.CacheItemConvertAdapter;
 import org.springframework.stereotype.Component;
 
 /**

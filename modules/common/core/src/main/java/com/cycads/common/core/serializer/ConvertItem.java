@@ -1,6 +1,8 @@
 package com.cycads.common.core.serializer;
 
+import com.cycads.common.core.dataobj.Item;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.Serializable;
@@ -10,25 +12,17 @@ import java.io.Serializable;
  */
 @Getter
 @Setter
-public class ConvertItem implements Serializable {
+@NoArgsConstructor
+public class ConvertItem extends Item implements Serializable {
 
-    private String id;
-
-    private String text;
-
+    /**
+     * CacheName
+     */
     private String dimId;
 
-    public ConvertItem() {
-    }
-
     public ConvertItem(String id, String dimId) {
-        this.id = id;
+        setId(id);
         this.dimId = dimId;
     }
 
-    public ConvertItem(String id, String dimId, String text) {
-        this.id = id;
-        this.dimId = dimId;
-        this.text = text;
-    }
 }

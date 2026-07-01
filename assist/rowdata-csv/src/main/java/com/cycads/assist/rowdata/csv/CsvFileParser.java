@@ -27,7 +27,7 @@ public class CsvFileParser {
         try {
             // 1. 处理输入流，跳过BOM标记
             InputStream processedStream = skipBom(csvIn);
-            CSVParser parse = CSVParser.parse(processedStream, Charset.defaultCharset(),  CSVFormat.DEFAULT.withHeader());
+            CSVParser parse = CSVParser.parse(processedStream, Charset.defaultCharset(),  CSVFormat.DEFAULT);
             parse.getHeaderNames().forEach(header->{
                 headers.add( new CsvHeader(header, "string") );// fixme
             });
@@ -84,7 +84,8 @@ public class CsvFileParser {
      */
     public static List<Map<String,Object>> readData(InputStream csvIn, String[] reHeaders, int limit){
         try {
-            CSVParser parse = CSVParser.parse(csvIn, Charset.defaultCharset(), CSVFormat.DEFAULT.withHeader( reHeaders!=null?reHeaders:new String[]{} ));
+            CSVFormat csvFormat = CSVFormat.Builder.create().setHeader(Objects.requireNonNullElse(reHeaders, new String[]{})).get();
+            CSVParser parse = CSVParser.parse(csvIn, Charset.defaultCharset(), csvFormat);
             List<String> headers = parse.getHeaderNames();
 
             List<CSVRecord> records = parse.getRecords();

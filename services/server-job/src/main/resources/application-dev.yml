@@ -19,12 +19,6 @@ spring:
       ddl-auto: update
     show-sql: true
     open-in-view: false
-  devtools:
-    restart:
-      quiet-period: 99999
-      enabled: false
-    livereload:
-      enabled: false
   quartz:
     jdbc:
       platform: postgres
@@ -36,10 +30,14 @@ spring:
     scheduler-name: ${spring.application.name}-quartz-scheduler
     properties:
       'org.quartz.jobStore.driverDelegateClass': 'org.quartz.impl.jdbcjobstore.PostgreSQLDelegate'
+  devtools:
+    restart:
+      quiet-period: 30
+      enabled: false
 
   security:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
+#          jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
           issuer-uri: http://127.0.0.1:9000

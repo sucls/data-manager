@@ -29,7 +29,7 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>common-baseImpl</artifactId>
+            <artifactId>common-crudImpl</artifactId>
             <version>${project.version}</version>
         </dependency>
 

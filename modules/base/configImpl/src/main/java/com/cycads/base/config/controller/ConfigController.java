@@ -3,11 +3,10 @@ package com.cycads.base.config.controller;
 import com.cycads.base.config.entity.Config;
 import com.cycads.base.config.service.ConfigService;
 import com.cycads.common.base.controller.BaseController;
-import com.cycads.common.base.orm.Pager;
-import com.cycads.common.base.orm.PagerRecords;
+import com.cycads.common.core.orm.Pager;
+import com.cycads.common.core.orm.PagerRecords;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 /**

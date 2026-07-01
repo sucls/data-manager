@@ -1,8 +1,8 @@
 package com.cycads.base.config.service;
 
 import com.cycads.base.config.entity.Config;
-import com.cycads.common.base.orm.Pager;
-import com.cycads.common.base.orm.PagerRecords;
+import com.cycads.common.core.orm.Pager;
+import com.cycads.common.core.orm.PagerRecords;
 import com.cycads.common.base.service.BaseService;
 
 import java.util.Optional;

@@ -2,16 +2,11 @@ package com.cycads.base.auth.entity;
 
 import com.cycads.base.auth.constant.UserStatus;
 import com.cycads.base.auth.constant.UserType;
-import com.cycads.common.base.orm.StringArrayUserType;
+import com.cycads.common.core.orm.StringArrayUserType;
 import com.cycads.common.domain.BaseDomain;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import org.hibernate.annotations.Type;
-
-import java.time.LocalDateTime;
 
 /**
  * 机构用户

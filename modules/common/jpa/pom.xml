@@ -45,8 +45,15 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
+            <artifactId>common-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cycads.manager</groupId>
             <artifactId>sso-security-principal-api</artifactId>
             <version>${project.version}</version>
+            <optional>true</optional>
         </dependency>
     </dependencies>
 

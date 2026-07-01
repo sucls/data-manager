@@ -1,8 +1,8 @@
 package com.cycads.sso.security.principal.adapter;
 
 
-import com.cycads.sso.security.principal.service.UserPrincipalUserDetailsMapper;
 import com.cycads.sso.security.principal.adapter.service.CompositeUserPrincipalUserDetailsService;
+import com.cycads.sso.security.principal.service.UserPrincipalUserDetailsMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

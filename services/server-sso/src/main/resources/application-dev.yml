@@ -86,7 +86,7 @@ sso:
   login-page: login
   app-title: 数据管理
   success-url: http://127.0.0.1:8080
-  encryptPassword: true
+  encryptPassword: false
 crypto:
   key-source: config
   rsa:

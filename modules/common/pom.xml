@@ -14,11 +14,11 @@
     <modules>
         <module>core</module>
         <module>domain</module>
-        <module>base</module>
-        <module>baseImpl</module>
-        <module>jackson</module>
-        <module>service</module>
+        <module>crud</module>
+        <module>crudImpl</module>
+        <module>serializer</module>
+        <module>web</module>
         <module>jpa</module>
-        <module>remoteProxy</module>
+        <module>proxy</module>
     </modules>
 </project>

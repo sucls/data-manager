@@ -6,6 +6,7 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.RemovalListener;
 import com.cycads.crypto.core.config.CryptoProperties;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.client.RestTemplate;
@@ -106,7 +107,7 @@ public class CryptoServiceClient {
     public boolean checkHmacValue(String inData, String hmacData) {
         DataResult.Result dataResult = genHmacValue(inData);
         if (dataResult != null && dataResult.isSuccess()) {
-            return StringUtils.equals(dataResult.getResult().getOutData(), hmacData);
+            return Strings.CS.equals(dataResult.getResult().getOutData(), hmacData);
         }
         return false;
     }

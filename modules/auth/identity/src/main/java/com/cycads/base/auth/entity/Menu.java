@@ -3,6 +3,7 @@ package com.cycads.base.auth.entity;
 import com.cycads.common.domain.BaseDomain;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,6 +11,7 @@ import lombok.Setter;
  * 菜单
  */
 @Data
+@EqualsAndHashCode
 @Entity
 @Table(name = "dm_auth_menu")
 public class Menu extends BaseDomain {

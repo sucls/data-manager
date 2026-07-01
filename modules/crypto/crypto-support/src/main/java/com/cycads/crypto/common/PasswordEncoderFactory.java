@@ -5,6 +5,7 @@ import com.cycads.crypto.core.client.CryptoServiceClient;
 import com.cycads.crypto.core.client.DataResult;
 import jakarta.annotation.Resource;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.InitializingBean;
@@ -111,7 +112,7 @@ public class PasswordEncoderFactory implements InitializingBean {
                 @Override
                 public boolean matches(CharSequence rawPassword, String encodedPassword) {
                     String encode = encode(rawPassword);
-                    return StringUtils.equals(encode, encodedPassword);
+                    return Strings.CS.equals(encode, encodedPassword);
                 }
             });
         }

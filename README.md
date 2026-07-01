@@ -45,11 +45,11 @@ data-manager/
 | --- | --- | --- |
 | `common/core` | `common-core` | 核心公共类，包含统一消息对象 `Message`、业务异常 `BusException`、常量与序列化工具。 |
 | `common/domain` | `common-domain` | 领域模型基类，如 `BaseDomain`，供 JPA 实体继承。 |
-| `common/base` | `common-base` | ORM 查询对象、分页模型、仓储接口契约等数据访问基础抽象。 |
-| `common/baseImpl` | `common-baseImpl` | 基础 Controller、BaseRepository、BaseServiceImpl 的通用实现。 |
-| `common/jackson` | `common-jackson` | 自定义 Jackson 序列化配置，包含 JDK8 / JSR310 日期时间模块扩展。 |
+| `common/crud` | `common-crud` | CRUD 查询对象、分页模型、仓储接口契约等通用 CRUD 抽象。 |
+| `common/crudImpl` | `common-crudImpl` | BaseController、BaseRepository、BaseServiceImpl 的通用 CRUD 实现。 |
+| `common/serializer` | `common-serializer` | 自定义 Jackson 序列化配置，包含 JDK8 / JSR310 日期时间模块扩展。 |
 | `common/jpa` | `common-jpa` | JPA 审计、自定义 `@Comment` 列注释扩展等持久层增强。 |
-| `common/remoteProxy` | `common-remote-proxy` | 基于 `smiley-http-proxy-servlet` 的 HTTP 代理封装，用于请求转发。 |
+| `common/proxy` | `common-proxy` | 基于 `smiley-http-proxy-servlet` 的 HTTP 代理封装，用于请求转发。 |
 | `common/service` | `common-service` | 统一响应包装与全局异常处理等 Web 层公共服务。 |
 
 ### modules/crypto：加密与安全
@@ -139,7 +139,7 @@ java -jar services/server-sso/target/server-sso-1.0.0-SNAPSHOT.jar
 mvn test
 
 # 运行单个模块测试
-mvn -pl modules/common/baseImpl test
+mvn -pl modules/common/crudImpl test
 ```
 
 > 当前项目测试覆盖率较低，大部分模块尚未补充单元测试。

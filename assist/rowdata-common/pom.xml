@@ -19,7 +19,7 @@
         </dependency>
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>common-base</artifactId>
+            <artifactId>common-crud</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>

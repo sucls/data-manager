@@ -1,11 +1,15 @@
 server:
   port: 8761
+  tomcat:
+    uri-encoding: UTF-8
+    threads:
+      max: 20  # 20线程
 
 spring:
   application:
     name: server-registry
   profiles:
-    active: local,self
+    active: local
 
 eureka:
   client:

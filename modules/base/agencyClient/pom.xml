@@ -30,7 +30,7 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>common-jackson</artifactId>
+            <artifactId>common-serializer</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>

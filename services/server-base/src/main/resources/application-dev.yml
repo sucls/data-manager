@@ -23,8 +23,6 @@ spring:
   devtools:
     restart:
       quiet-period: 999
-    livereload:
-      enabled: false
   security:
     oauth2:
       resourceserver:

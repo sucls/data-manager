@@ -20,4 +20,8 @@ public enum ResponseStatus {
         this.message = message;
     }
 
+    public String code(){
+        return code;
+    }
+
 }

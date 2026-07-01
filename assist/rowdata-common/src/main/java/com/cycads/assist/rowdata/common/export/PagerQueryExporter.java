@@ -14,8 +14,8 @@ import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-import com.cycads.common.base.orm.Pager;
-import com.cycads.common.base.orm.PagerRecords;
+import com.cycads.common.core.orm.Pager;
+import com.cycads.common.core.orm.PagerRecords;
 import com.cycads.common.domain.Domain;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.util.CollectionUtils;
