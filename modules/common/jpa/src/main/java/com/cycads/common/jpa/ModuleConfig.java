@@ -43,11 +43,11 @@ public class ModuleConfig {
      * SSO UserPrincipal Auditor 解析器
      * <p>
      * 从 SSO 的 {@code UserPrincipal} 中提取用户 ID 作为 auditor。
-     * 仅当 classpath 中存在 {@code sso-security-principal-api} 时生效。
+     * 仅当 classpath 中存在 {@code security-principal-api} 时生效。
      * </p>
      */
     @Bean
-    @ConditionalOnClass(name = "com.cycads.sso.security.principal.UserPrincipal")
+    @ConditionalOnClass(name = "com.cycads.security.principal.UserPrincipal")
     public AuditorResolver userPrincipalAuditorResolver() {
         return new UserPrincipalAuditorResolver();
     }

@@ -16,7 +16,7 @@
 package com.cycads.common.base.orm;
 
 import com.cycads.common.core.orm.Condition;
-import com.cycads.common.core.orm.DaoHelper;
+import com.cycads.common.orm.DaoHelper;
 
 import java.util.ArrayList;
 import java.util.List;

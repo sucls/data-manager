@@ -11,9 +11,9 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>securityPrincipalApi</module>
-        <module>securityPrincipalAdapter</module>
         <module>authServer</module>
+        <module>authClient</module>
+        <module>authResource</module>
         <module>serviceClient</module>
     </modules>
 </project>

@@ -13,6 +13,7 @@
 
     <modules>
         <module>core</module>
+        <module>orm</module>
         <module>domain</module>
         <module>crud</module>
         <module>crudImpl</module>

@@ -33,6 +33,12 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
+            <artifactId>sso-auth-resource</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cycads.manager</groupId>
             <artifactId>job-quartzImpl</artifactId>
             <version>${project.version}</version>
         </dependency>

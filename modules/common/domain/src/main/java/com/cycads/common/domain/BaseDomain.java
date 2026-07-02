@@ -1,5 +1,6 @@
 package com.cycads.common.domain;
 
+import com.cycads.common.core.domain.Domain;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;

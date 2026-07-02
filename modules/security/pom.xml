@@ -12,7 +12,8 @@
 
     <modules>
         <module>common</module>
-        <module>server</module>
+        <module>principalApi</module>
+        <module>principalAdapter</module>
     </modules>
 
 </project>

@@ -1,7 +1,7 @@
 package com.cycads.assist.indexing.entity;
 
 import com.cycads.common.domain.BaseDomain;
-import com.cycads.common.domain.Domain;
+import com.cycads.common.core.domain.Domain;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

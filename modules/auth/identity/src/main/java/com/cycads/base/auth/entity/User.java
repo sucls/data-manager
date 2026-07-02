@@ -2,7 +2,7 @@ package com.cycads.base.auth.entity;
 
 import com.cycads.base.auth.constant.UserStatus;
 import com.cycads.base.auth.constant.UserType;
-import com.cycads.common.core.orm.StringArrayUserType;
+import com.cycads.common.orm.StringArrayUserType;
 import com.cycads.common.domain.BaseDomain;
 import jakarta.persistence.*;
 import lombok.Data;

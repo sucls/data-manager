@@ -29,7 +29,7 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>security-server</artifactId>
+            <artifactId>sso-auth-resource</artifactId>
             <version>${project.version}</version>
         </dependency>
 

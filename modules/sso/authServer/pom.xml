@@ -22,13 +22,19 @@
         </dependency>
 
         <dependency>
+            <groupId>com.cycads.manager</groupId>
+            <artifactId>security-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
         </dependency>
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>sso-security-principal-adapter</artifactId>
+            <artifactId>security-principal-adapter</artifactId>
             <version>${project.version}</version>
         </dependency>
 

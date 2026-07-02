@@ -51,7 +51,7 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>sso-security-principal-api</artifactId>
+            <artifactId>security-principal-api</artifactId>
             <version>${project.version}</version>
             <optional>true</optional>
         </dependency>

@@ -2,12 +2,14 @@ package com.cycads.sso.server.config;
 
 
 import com.cycads.crypto.common.PasswordEncoderFactory;
+import com.cycads.security.common.HttpSecurityConfigure;
 import com.cycads.crypto.helper.api.CryptoService;
-import com.cycads.sso.security.principal.UserPrincipal;
-import com.cycads.sso.security.principal.adapter.service.CompositeUserPrincipalUserDetailsService;
+import com.cycads.security.principal.UserPrincipal;
+import com.cycads.security.principal.adapter.service.CompositeUserPrincipalUserDetailsService;
 import com.cycads.sso.server.authentication.GenericAuthenticationFailureHandler;
 import com.cycads.sso.server.authentication.SsoWebAuthenticationDetailsSource;
 import com.cycads.sso.server.authentication.SsoWebAuthenticationProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -33,20 +35,34 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 import org.springframework.web.filter.ForwardedHeaderFilter;
 
+import java.util.List;
+
 @EnableWebSecurity
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfig {
 
     private final SsoProperties ssoProperties;
+    private List<HttpSecurityConfigure> httpSecurityConfigures;
 
     public SecurityConfig(SsoProperties ssoProperties) {
         this.ssoProperties = ssoProperties;
+    }
+
+    @Autowired(required = false)
+    public void setHttpSecurityConfigures(List<HttpSecurityConfigure> httpSecurityConfigures) {
+        this.httpSecurityConfigures = httpSecurityConfigures;
     }
 
     @Bean
     @Order(1)
     public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
             throws Exception {
+
+        if (httpSecurityConfigures != null && !httpSecurityConfigures.isEmpty()) {
+            for (HttpSecurityConfigure config : httpSecurityConfigures) {
+                config.configure(http);
+            }
+        }
 
         http
                 .oauth2AuthorizationServer((authorizationServer) -> {
@@ -74,6 +90,11 @@ public class SecurityConfig {
     @Order(2)
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http)
             throws Exception {
+        if (httpSecurityConfigures != null && !httpSecurityConfigures.isEmpty()) {
+            for (HttpSecurityConfigure config : httpSecurityConfigures) {
+                config.configure(http);
+            }
+        }
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/login", "/static/**", "/vcode", "/.well-known/openid-configuration", "/favicon.ico").permitAll()

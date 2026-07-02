@@ -31,5 +31,11 @@
             <artifactId>common-crud</artifactId>
             <version>${project.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.cycads.manager</groupId>
+            <artifactId>common-orm</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>
