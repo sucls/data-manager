@@ -15,83 +15,212 @@
             返回控制台
         </a>
     </div>
-    <h1 class="page-title">⚙️ Base 配置 CRUD</h1>
-    <p class="page-subtitle">对 server-base 的 Config 配置表进行增删改查联调。</p>
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+            <h1 class="page-title">⚙️ Base 配置管理</h1>
+            <p class="page-subtitle">对 server-base 的 Config 配置表进行增删改查联调。</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()" style="height:40px;">+ 新增配置</button>
+    </div>
 
-    <form class="form-grid" id="baseForm" style="background: #fff; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
-        <div class="form-group">
-            <label>操作</label>
-            <select id="baseAction">
-                <option value="getConfig">查询配置</option>
-                <option value="save">新增配置</option>
-                <option value="updateConfig">更新配置</option>
-                <option value="deleteById">删除配置</option>
-            </select>
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label>ID</label>
-                <input type="text" id="baseId" placeholder="删除时使用" />
-            </div>
-            <div class="form-group">
-                <label>名称 name</label>
-                <input type="text" id="baseName" placeholder="appTitle" />
-            </div>
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label>值 value</label>
-                <input type="text" id="baseValue" placeholder="数据管理中心" />
-            </div>
-            <div class="form-group">
-                <label>作用域 scope</label>
-                <input type="text" id="baseScope" placeholder="global" />
-            </div>
-        </div>
-        <button class="btn btn-primary" type="submit">执行</button>
-    </form>
-    <div class="result-box" id="baseResult">等待执行...</div>
+    <div class="result-box" id="baseResult">等待操作...</div>
+
+    <h3 style="margin-top: 24px; font-size: 16px; color: var(--text-dark);">配置列表</h3>
+    <table class="data-table" id="configTable">
+        <thead>
+        <tr>
+            <th style="width:70px;">ID</th>
+            <th>名称</th>
+            <th>值</th>
+            <th style="width:120px;">作用域</th>
+            <th style="width:90px;">操作</th>
+        </tr>
+        </thead>
+        <tbody id="configTableBody">
+        <tr><td colspan="5" class="empty-tip">加载中...</td></tr>
+        </tbody>
+    </table>
 </main>
+
+<!-- 新增/编辑弹窗 -->
+<div class="modal-overlay" id="configModal">
+    <div class="modal" style="max-width: 560px;">
+        <div class="modal-header">
+            <h3 id="modalTitle">新增配置</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <form class="form-grid" id="baseForm" style="padding: 22px;">
+            <input type="hidden" id="baseId" />
+            <div class="form-row">
+                <div class="form-group">
+                    <label>名称 name <span style="color:#c33">*</span></label>
+                    <input type="text" id="baseName" placeholder="appTitle" required />
+                </div>
+                <div class="form-group">
+                    <label>作用域 scope</label>
+                    <input type="text" id="baseScope" placeholder="global（空表示全局）" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>值 value <span style="color:#c33">*</span></label>
+                <input type="text" id="baseValue" placeholder="数据管理中心" required />
+            </div>
+        </form>
+        <div class="modal-footer">
+            <button class="btn btn-default" type="button" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" type="button" id="saveBtn" onclick="saveConfig()">保存</button>
+        </div>
+    </div>
+</div>
 
 <script>
     const baseForm = document.getElementById('baseForm');
     const baseResult = document.getElementById('baseResult');
+    const configTableBody = document.getElementById('configTableBody');
+    const saveBtn = document.getElementById('saveBtn');
+    const configModal = document.getElementById('configModal');
+    const modalTitle = document.getElementById('modalTitle');
 
-    baseForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const action = document.getElementById('baseAction').value;
+    function showResult(ok, text) {
+        baseResult.className = 'result-box ' + (ok ? 'ok' : 'err');
+        baseResult.textContent = text;
+    }
+
+    function loadConfigs() {
+        configTableBody.innerHTML = '<tr><td colspan="5" class="empty-tip">加载中...</td></tr>';
+        fetch('/api/base/config/findAll', { method: 'POST' })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function (list) {
+                renderConfigs(list);
+            })
+            .catch(function (err) {
+                configTableBody.innerHTML = '<tr><td colspan="5" class="empty-tip">加载失败：' + err.message + '</td></tr>';
+            });
+    }
+
+    function renderConfigs(list) {
+        if (!Array.isArray(list) || list.length === 0) {
+            configTableBody.innerHTML = '<tr><td colspan="5" class="empty-tip">暂无配置数据</td></tr>';
+            return;
+        }
+        configTableBody.innerHTML = '';
+        list.forEach(function (item) {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + (item.id ?? '-') + '</td>' +
+                '<td>' + escapeHtml(item.name ?? '') + '</td>' +
+                '<td>' + escapeHtml(item.value ?? '') + '</td>' +
+                '<td>' + (item.scope ? escapeHtml(item.scope) : '<span style="color:var(--text-light)">-</span>') + '</td>' +
+                '<td>' +
+                '  <div class="actions">' +
+                '    <button class="icon-btn" title="编辑" onclick="openEditModal(' + item.id + ', \'' + escapeJs(item.name) + '\', \'' + escapeJs(item.value) + '\', \'' + escapeJs(item.scope || '') + '\')">✏️</button>' +
+                '    <button class="icon-btn danger" title="删除" onclick="deleteConfig(' + item.id + ')">🗑️</button>' +
+                '  </div>' +
+                '</td>';
+            configTableBody.appendChild(tr);
+        });
+    }
+
+    function openModal() {
+        configModal.classList.add('show');
+    }
+    function closeModal() {
+        configModal.classList.remove('show');
+        resetForm();
+    }
+    configModal.addEventListener('click', function (e) {
+        if (e.target === configModal) closeModal();
+    });
+
+    function openAddModal() {
+        resetForm();
+        modalTitle.textContent = '新增配置';
+        saveBtn.textContent = '保存';
+        openModal();
+    }
+
+    function openEditModal(id, name, value, scope) {
+        document.getElementById('baseId').value = id;
+        document.getElementById('baseName').value = name;
+        document.getElementById('baseValue').value = value;
+        document.getElementById('baseScope').value = scope;
+        modalTitle.textContent = '编辑配置 #' + id;
+        saveBtn.textContent = '更新';
+        openModal();
+    }
+
+    function saveConfig() {
+        if (!baseForm.reportValidity()) return;
         const id = document.getElementById('baseId').value;
-        const name = document.getElementById('baseName').value;
+        const name = document.getElementById('baseName').value.trim();
         const value = document.getElementById('baseValue').value;
-        const scope = document.getElementById('baseScope').value;
-        baseResult.className = 'result-box';
-        baseResult.textContent = '请求中...';
+        const scope = document.getElementById('baseScope').value.trim();
 
-        let url = '/api/base/config/' + action;
-        let options = { method: 'POST', headers: {} };
-
-        if (action === 'getConfig') {
-            url += '?name=' + encodeURIComponent(name) + '&scope=' + encodeURIComponent(scope);
-        } else if (action === 'updateConfig') {
-            url += '?name=' + encodeURIComponent(name) + '&value=' + encodeURIComponent(value) + '&scope=' + encodeURIComponent(scope);
-        } else if (action === 'deleteById') {
-            url += '?id=' + encodeURIComponent(id);
-        } else if (action === 'save') {
-            options.headers['Content-Type'] = 'application/json';
-            options.body = JSON.stringify({ name: name, value: value, scope: scope });
+        const body = { name: name, value: value, scope: scope || null };
+        if (id) {
+            body.id = parseInt(id, 10);
         }
 
-        fetch(url, options).then(function (res) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = id ? '更新中...' : '保存中...';
+        showResult(true, id ? '更新中...' : '保存中...');
+
+        fetch('/api/base/config/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        }).then(function (res) {
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.text();
-        }).then(function (text) {
-            baseResult.className = 'result-box ok';
-            baseResult.textContent = text || '执行成功';
+            return res.json();
+        }).then(function (data) {
+            showResult(true, (id ? '更新' : '新增') + '成功：id=' + (data.id || '?'));
+            closeModal();
+            loadConfigs();
         }).catch(function (err) {
-            baseResult.className = 'result-box err';
-            baseResult.textContent = '失败：' + err.message;
+            showResult(false, (id ? '更新' : '新增') + '失败：' + err.message);
+        }).finally(function () {
+            saveBtn.disabled = false;
+            saveBtn.textContent = id ? '更新' : '保存';
         });
-    });
+    }
+
+    function deleteConfig(id) {
+        if (!confirm('确定删除 ID 为 ' + id + ' 的配置吗？')) return;
+        showResult(true, '删除中...');
+        fetch('/api/base/config/deleteById?id=' + encodeURIComponent(id), { method: 'POST' })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            }).then(function () {
+                showResult(true, '删除成功');
+                loadConfigs();
+            }).catch(function (err) {
+                showResult(false, '删除失败：' + err.message);
+            });
+    }
+
+    function resetForm() {
+        baseForm.reset();
+        document.getElementById('baseId').value = '';
+        saveBtn.textContent = '保存';
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+    }
+
+    function escapeJs(str) {
+        return String(str).replace(/[\\'"\n\r]/g, function (m) {
+            return { '\\': '\\\\', "'": "\\'", '"': '\\"', '\n': '\\n', '\r': '\\r' }[m];
+        });
+    }
+
+    loadConfigs();
 </script>
 
 </body>
