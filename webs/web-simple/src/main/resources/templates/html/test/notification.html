@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('系统通知测试 - 数据管理中心')}">
+    <meta charset="UTF-8" />
+    <title>系统通知测试</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="app-main">
+    <div class="page-actions">
+        <a class="back-link" th:href="@{/}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            返回控制台
+        </a>
+    </div>
+    <h1 class="page-title">🔔 系统通知测试</h1>
+    <p class="page-subtitle">基于 WebSocket/STOMP 发送并接收实时通知，支持广播、用户、角色三种范围。</p>
+
+    <div class="btn-row">
+        <button class="btn btn-primary" id="connectBtn" type="button">连接 WebSocket</button>
+        <button class="btn btn-default" id="disconnectBtn" type="button" disabled>断开</button>
+    </div>
+    <div class="hint" id="status">状态：未连接</div>
+
+    <form class="form-grid" id="notifyForm" style="margin-top: 16px; background: #fff; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+        <div class="form-row">
+            <div class="form-group">
+                <label>标题</label>
+                <input type="text" id="title" value="系统通知" required />
+            </div>
+            <div class="form-group">
+                <label>类型</label>
+                <select id="type">
+                    <option value="INFO">INFO</option>
+                    <option value="WARNING">WARNING</option>
+                    <option value="ERROR">ERROR</option>
+                    <option value="SYSTEM">SYSTEM</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>内容</label>
+            <textarea id="content" required>这是一条来自页面的测试通知。</textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>范围</label>
+                <select id="scope">
+                    <option value="ALL">广播</option>
+                    <option value="USER">指定用户</option>
+                    <option value="ROLE">指定角色</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>目标（用户/角色 ID，广播可不填）</label>
+                <input type="text" id="target" placeholder="admin" />
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">发送通知</button>
+    </form>
+
+    <h4 style="margin-top: 24px; font-size: 15px; color: var(--text-dark);">收到的通知</h4>
+    <div class="notify-log" id="receivedList"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+<script>
+    const connectBtn = document.getElementById('connectBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const statusEl = document.getElementById('status');
+    const notifyForm = document.getElementById('notifyForm');
+    const receivedList = document.getElementById('receivedList');
+    let stompClient = null;
+
+    function addLog(msg) {
+        const item = document.createElement('div');
+        item.className = 'notify-item';
+        const time = new Date().toLocaleString();
+        item.innerHTML = '<div class="time">' + time + '</div>' +
+            '<div><strong>' + (msg.title || '') + '</strong></div>' +
+            '<div>' + (msg.content || '') + '</div>' +
+            '<div class="time">scope=' + (msg.scope || 'ALL') + ' type=' + (msg.type || '') + '</div>';
+        receivedList.appendChild(item);
+        receivedList.scrollTop = receivedList.scrollHeight;
+    }
+
+    function setConnected(connected) {
+        connectBtn.disabled = connected;
+        disconnectBtn.disabled = !connected;
+        statusEl.textContent = connected ? '状态：已连接' : '状态：未连接';
+    }
+
+    connectBtn.addEventListener('click', function () {
+        if (stompClient && stompClient.active) return;
+        stompClient = new StompJs.Client({
+            webSocketFactory: function () { return new SockJS('/ws/notification'); },
+            reconnectDelay: 5000,
+            onConnect: function () {
+                setConnected(true);
+                stompClient.subscribe('/topic/notifications', function (message) { addLog(JSON.parse(message.body)); });
+                stompClient.subscribe('/user/queue/notifications', function (message) { addLog(JSON.parse(message.body)); });
+            },
+            onDisconnect: function () { setConnected(false); },
+            onStompError: function (frame) { statusEl.textContent = '状态：错误 - ' + frame.headers.message; }
+        });
+        stompClient.activate();
+    });
+
+    disconnectBtn.addEventListener('click', function () {
+        if (stompClient) { stompClient.deactivate(); stompClient = null; }
+        setConnected(false);
+    });
+
+    notifyForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const message = {
+            title: document.getElementById('title').value,
+            content: document.getElementById('content').value,
+            type: document.getElementById('type').value,
+            scope: document.getElementById('scope').value,
+            target: document.getElementById('target').value || null,
+            sender: 'web-index'
+        };
+        fetch('/notification/internal/notification/send', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message)
+        }).then(function (res) {
+            statusEl.textContent = res.ok ? '状态：发送成功' : '状态：发送失败 HTTP ' + res.status;
+        }).catch(function (err) { statusEl.textContent = '状态：发送失败 - ' + err.message; });
+    });
+</script>
+
+</body>
+</html>

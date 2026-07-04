@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Base 配置 CRUD - 数据管理中心')}">
+    <meta charset="UTF-8" />
+    <title>Base 配置 CRUD</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="app-main">
+    <div class="page-actions">
+        <a class="back-link" th:href="@{/}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            返回控制台
+        </a>
+    </div>
+    <h1 class="page-title">⚙️ Base 配置 CRUD</h1>
+    <p class="page-subtitle">对 server-base 的 Config 配置表进行增删改查联调。</p>
+
+    <form class="form-grid" id="baseForm" style="background: #fff; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+        <div class="form-group">
+            <label>操作</label>
+            <select id="baseAction">
+                <option value="getConfig">查询配置</option>
+                <option value="save">新增配置</option>
+                <option value="updateConfig">更新配置</option>
+                <option value="deleteById">删除配置</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>ID</label>
+                <input type="text" id="baseId" placeholder="删除时使用" />
+            </div>
+            <div class="form-group">
+                <label>名称 name</label>
+                <input type="text" id="baseName" placeholder="appTitle" />
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>值 value</label>
+                <input type="text" id="baseValue" placeholder="数据管理中心" />
+            </div>
+            <div class="form-group">
+                <label>作用域 scope</label>
+                <input type="text" id="baseScope" placeholder="global" />
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">执行</button>
+    </form>
+    <div class="result-box" id="baseResult">等待执行...</div>
+</main>
+
+<script>
+    const baseForm = document.getElementById('baseForm');
+    const baseResult = document.getElementById('baseResult');
+
+    baseForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const action = document.getElementById('baseAction').value;
+        const id = document.getElementById('baseId').value;
+        const name = document.getElementById('baseName').value;
+        const value = document.getElementById('baseValue').value;
+        const scope = document.getElementById('baseScope').value;
+        baseResult.className = 'result-box';
+        baseResult.textContent = '请求中...';
+
+        let url = '/api/base/config/' + action;
+        let options = { method: 'POST', headers: {} };
+
+        if (action === 'getConfig') {
+            url += '?name=' + encodeURIComponent(name) + '&scope=' + encodeURIComponent(scope);
+        } else if (action === 'updateConfig') {
+            url += '?name=' + encodeURIComponent(name) + '&value=' + encodeURIComponent(value) + '&scope=' + encodeURIComponent(scope);
+        } else if (action === 'deleteById') {
+            url += '?id=' + encodeURIComponent(id);
+        } else if (action === 'save') {
+            options.headers['Content-Type'] = 'application/json';
+            options.body = JSON.stringify({ name: name, value: value, scope: scope });
+        }
+
+        fetch(url, options).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+        }).then(function (text) {
+            baseResult.className = 'result-box ok';
+            baseResult.textContent = text || '执行成功';
+        }).catch(function (err) {
+            baseResult.className = 'result-box err';
+            baseResult.textContent = '失败：' + err.message;
+        });
+    });
+</script>
+
+</body>
+</html>

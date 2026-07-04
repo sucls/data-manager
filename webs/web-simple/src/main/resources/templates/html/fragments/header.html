@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="header">
+    <header class="app-header">
+        <div class="brand">
+            <a th:href="@{/}">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="10" fill="#0068ff" />
+                    <path d="M24 12c-3.3 0-6 2.7-6 6v2h-2c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-2c0-3.3-2.7-6-6-6zm-2 6c0-1.1.9-2 2-2s2 .9 2 2v2h-4v-2z" fill="white" />
+                </svg>
+            </a>
+            <a th:href="@{/}"><span>数据管理中心</span></a>
+        </div>
+        <div class="user">
+            <div class="user-menu" id="userMenu">
+                <div class="user-name" id="userMenuBtn" th:text="${displayName} ?: '用户'">用户</div>
+                <div class="dropdown" id="userDropdown">
+                    <a href="javascript:void(0)" onclick="openUserInfo()">用户信息</a>
+                    <a th:href="@{/logout}">退出系统</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 用户信息弹窗 -->
+    <div class="modal-overlay" id="modal-user">
+        <div class="modal" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3>👤 用户信息</h3>
+                <button class="modal-close" onclick="closeUserInfo()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="user-info-list">
+                    <li>
+                        <span class="label">登录账号</span>
+                        <span class="value" th:text="${username} ?: '-'">-</span>
+                    </li>
+                    <li>
+                        <span class="label">显示名称</span>
+                        <span class="value" th:text="${displayName} ?: '-'">-</span>
+                    </li>
+                    <li th:if="${authorities != null}">
+                        <span class="label">权限角色</span>
+                        <span class="value">
+                            <span class="badge" th:each="auth : ${authorities}" th:text="${auth.authority}">ROLE_USER</span>
+                            <span th:if="${#lists.isEmpty(authorities)}" class="badge">无</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeUserInfo()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 用户名下拉菜单
+        (function () {
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('show');
+                });
+                document.addEventListener('click', function () {
+                    userDropdown.classList.remove('show');
+                });
+            }
+
+            // 弹窗通用关闭：点击遮罩
+            document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+                overlay.addEventListener('click', function (e) {
+                    if (e.target === overlay) overlay.classList.remove('show');
+                });
+            });
+        })();
+
+        function openUserInfo() {
+            document.getElementById('userDropdown').classList.remove('show');
+            document.getElementById('modal-user').classList.add('show');
+        }
+        function closeUserInfo() {
+            document.getElementById('modal-user').classList.remove('show');
+        }
+    </script>
+</th:block>
+</body>
+</html>

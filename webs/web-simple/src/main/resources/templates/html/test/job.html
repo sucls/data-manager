@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('定时任务调度 - 数据管理中心')}">
+    <meta charset="UTF-8" />
+    <title>定时任务调度</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="app-main">
+    <div class="page-actions">
+        <a class="back-link" th:href="@{/}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            返回控制台
+        </a>
+    </div>
+    <h1 class="page-title">⏰ 定时任务调度</h1>
+    <p class="page-subtitle">对 server-job 的 Quartz 任务进行添加、暂停、恢复、立即执行等操作。</p>
+
+    <form class="form-grid" id="jobForm" style="background: #fff; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow-sm);">
+        <div class="form-group">
+            <label>操作</label>
+            <select id="jobAction">
+                <option value="addJob">添加任务</option>
+                <option value="pauseJob">暂停任务</option>
+                <option value="resumeJob">恢复任务</option>
+                <option value="runOnce">立即执行</option>
+                <option value="updateJob">更新任务</option>
+                <option value="deleteJob">删除任务</option>
+                <option value="startAllJobs">启动所有任务</option>
+                <option value="pauseAllJobs">暂停所有任务</option>
+                <option value="resumeAllJobs">恢复所有任务</option>
+                <option value="shutdownAllJobs">关闭所有任务</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>任务名称 jobName</label>
+                <input type="text" id="jobName" placeholder="demoJob" />
+            </div>
+            <div class="form-group">
+                <label>任务组 groupName</label>
+                <input type="text" id="groupName" placeholder="server-job" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Cron 表达式</label>
+            <input type="text" id="cronExpression" placeholder="0/10 * * * * ?" />
+        </div>
+        <button class="btn btn-primary" type="submit">执行</button>
+    </form>
+    <div class="result-box" id="jobResult">等待执行...</div>
+</main>
+
+<script>
+    const jobForm = document.getElementById('jobForm');
+    const jobResult = document.getElementById('jobResult');
+
+    jobForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const action = document.getElementById('jobAction').value;
+        const body = {
+            jobName: document.getElementById('jobName').value,
+            groupName: document.getElementById('groupName').value,
+            cronExpression: document.getElementById('cronExpression').value,
+            param: {}
+        };
+        jobResult.className = 'result-box';
+        jobResult.textContent = '请求中...';
+
+        const url = '/api/job/quartzScheduler/' + action;
+        const options = action === 'startAllJobs' || action === 'pauseAllJobs' || action === 'resumeAllJobs' || action === 'shutdownAllJobs'
+            ? { method: 'POST', headers: { 'Content-Type': 'application/json' } }
+            : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+
+        fetch(url, options).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+        }).then(function (text) {
+            jobResult.className = 'result-box ok';
+            jobResult.textContent = text || '执行成功';
+        }).catch(function (err) {
+            jobResult.className = 'result-box err';
+            jobResult.textContent = '失败：' + err.message;
+        });
+    });
+</script>
+
+</body>
+</html>
