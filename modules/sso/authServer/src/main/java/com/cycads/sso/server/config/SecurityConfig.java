@@ -138,7 +138,7 @@ public class SecurityConfig {
                 if (principal instanceof UsernamePasswordAuthenticationToken unameToken) {
                     if (unameToken.getPrincipal() instanceof UserPrincipal userPrincipal) {
                         claims.claims(map->{
-                            map.putAll( userPrincipal.getUserConfig() );
+                            map.putAll( userPrincipal.getConfigs() );
                         });
                     }
                 } else {

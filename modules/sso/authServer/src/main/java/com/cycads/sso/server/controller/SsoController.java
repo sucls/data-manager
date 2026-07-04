@@ -20,6 +20,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.security.Principal;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -85,6 +86,13 @@ public class SsoController {
         }
 
         return loginPage;
+    }
+
+    @GetMapping("/principal")
+    public Principal getUserPrincipal(Principal principal) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println( authentication.getPrincipal() );
+        return principal;
     }
 
     @GetMapping("/oauth2/consent")
