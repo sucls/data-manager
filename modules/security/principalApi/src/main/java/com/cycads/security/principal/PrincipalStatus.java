@@ -1,5 +1,7 @@
 package com.cycads.security.principal;
 
+import java.util.Arrays;
+
 /**
  * AccountStatus
  */
@@ -23,8 +25,11 @@ public enum PrincipalStatus {
      */
     disabled;
 
-    public interface StatusConverter {
-        PrincipalStatus status();
+    public static PrincipalStatus from(String status) {
+        return Arrays.stream(values())
+                .filter(s -> s.name().equals(status))
+                .findFirst()
+                .orElse(null);
     }
 
 }

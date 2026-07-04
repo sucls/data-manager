@@ -1,13 +1,19 @@
 package com.cycads.security.principal;
 
 
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
 /**
  * IAccount
  */
-public interface UserPrincipal extends PrincipalStatus.StatusConverter {
+public interface UserPrincipal extends UserDetails{
 
     String getId();
 
@@ -17,32 +23,46 @@ public interface UserPrincipal extends PrincipalStatus.StatusConverter {
 
     String getCaption();
 
+    PrincipalStatus getStatus();
+
     List<String> getRoles();
 
     List<String> getPermissions();
 
-    default Map<String, String> getUserConfig(){
+    default Map<String, Object> getConfigs(){
         return Map.of();
     }
 
     @Override
-    default PrincipalStatus status() {
-        return null;
+    default Collection<? extends GrantedAuthority> getAuthorities() {
+        Collection<GrantedAuthority> authorities = new ArrayList<>();
+        if(  getRoles() != null ){
+            authorities.addAll(AuthorityUtils.createAuthorityList(getRoles()));
+        }
+        if( getPermissions() != null ){
+            authorities.addAll(AuthorityUtils.createAuthorityList(getPermissions()));
+        }
+        return authorities;
     }
 
-    default boolean isExpired() {
-        return status() != null && status() == PrincipalStatus.accountExpired;
+    @Override
+    default boolean isAccountNonExpired() {
+        return !( getStatus() != null && getStatus() == PrincipalStatus.accountExpired );
     }
 
-    default boolean isLocked() {
-        return status() != null && status() == PrincipalStatus.accountLocked;
+    @Override
+    default boolean isAccountNonLocked() {
+        return !( getStatus() != null && getStatus() == PrincipalStatus.accountLocked );
     }
 
-    default boolean isCredentialsExpired() {
-        return status() != null && status() == PrincipalStatus.credentialsExpired;
+    @Override
+    default boolean isCredentialsNonExpired() {
+        return !(getStatus() != null && getStatus() == PrincipalStatus.credentialsExpired);
     }
 
-    default boolean isDisabled() {
-        return status() != null && status() == PrincipalStatus.disabled;
+    @Override
+    default boolean isEnabled() {
+        return !(getStatus() != null && getStatus() == PrincipalStatus.disabled);
     }
+    
 }

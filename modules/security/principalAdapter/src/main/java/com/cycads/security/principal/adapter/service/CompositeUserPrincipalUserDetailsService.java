@@ -58,15 +58,7 @@ public class CompositeUserPrincipalUserDetailsService implements UserDetailsServ
         if (userPrincipalUserDetailsMapper != null) {
             return userPrincipalUserDetailsMapper.parse(account);
         }
-
-        return User.withUsername(account.getUsername())
-                .password(account.getPassword())
-                .authorities(AuthorityUtils.createAuthorityList(account.getRoles()))
-                .accountExpired(account.isExpired())
-                .accountLocked(account.isLocked())
-                .credentialsExpired(account.isCredentialsExpired())
-                .disabled(account.isDisabled())
-                .build();
+        return account;
     }
 
     @Override
