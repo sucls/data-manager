@@ -17,6 +17,7 @@
         <module>security</module>
         <module>sso</module>
         <module>job</module>
+        <module>notification</module>
     </modules>
 
     <dependencies>

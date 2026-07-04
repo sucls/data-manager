@@ -16,6 +16,7 @@
         <module>server-sso</module>
         <module>server-base</module>
         <module>server-job</module>
+        <module>server-notification</module>
     </modules>
 
     <dependencies>
