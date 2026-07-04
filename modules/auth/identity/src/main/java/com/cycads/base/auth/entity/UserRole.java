@@ -20,8 +20,8 @@ public class UserRole extends BaseDomain {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long roleId;
-
     private Long userId;
+
+    private Long roleId;
 
 }

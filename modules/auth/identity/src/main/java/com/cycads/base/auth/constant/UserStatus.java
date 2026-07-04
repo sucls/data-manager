@@ -13,23 +13,26 @@ import java.util.Arrays;
  */
 public enum UserStatus {
 
-    PENDING("待审核"),
-    ENABLE("正常启用"),
-    DISABLE("管理员禁用"),
-    LOCKED("密码锁定"),
-    EXPIRED("账号过期"),
-    CANCEL("已注销");
+    EXPIRED("accountExpired","账号过期"),
+    CREDENTIALS_EXPIRED("credentialsExpired","凭证过期"),
+    LOCKED("accountLocked","账号被锁"),
+    DISABLE("disabled","账号被禁用");
 
-    // 前端展示中文说明
+    private final String code;
     private final String text;
 
-    UserStatus(String text) {
+    UserStatus(String code, String text) {
+        this.code = code;
         this.text = text;
     }
 
     @JsonValue
     public String getName() {
         return name();
+    }
+
+    public String getCode() {
+        return code;
     }
 
     @JsonCreator

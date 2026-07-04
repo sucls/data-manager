@@ -18,6 +18,8 @@ public class UserConfig extends BaseDomain {
 
     private Long userId;
 
-    private String config;
+    private String name;
+
+    private String value;
 
 }
