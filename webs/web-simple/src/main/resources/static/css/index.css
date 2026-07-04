@@ -770,7 +770,6 @@ body {
 .btn-row {
   display: flex;
   gap: 12px;
-  margin-top: 28px;
 }
 
 .btn-row .btn {

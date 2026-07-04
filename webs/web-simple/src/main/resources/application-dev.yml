@@ -77,6 +77,13 @@ spring:
               filters:
                 - RewritePath=/api/base/(?<segment>.*), /$\{segment}
                 - TokenRelay=
+            - id: server-job
+              uri: lb://server-job
+              predicates:
+                - Path=/api/job/**
+              filters:
+                - RewritePath=/api/job/(?<segment>.*), /$\{segment}
+                - TokenRelay=
             - id: server-sso
               uri: lb://server-sso
               predicates:
@@ -84,6 +91,19 @@ spring:
                 - Path=/oauth2/**,/login,/logout,/.well-known/**
               filters:
                 - RewritePath=/sso/(?<segment>.*), /$\{segment}
+            - id: server-notification
+              uri: lb://server-notification
+              predicates:
+                - Path=/notification/**
+              filters:
+                - RewritePath=/notification/(?<segment>.*), /$\{segment}
+                - TokenRelay=
+            - id: server-notification-ws
+              uri: lb://server-notification
+              predicates:
+                - Path=/ws/notification/**
+              filters:
+                - TokenRelay=
 
 logging:
   level:
