@@ -94,9 +94,9 @@ spring:
             - id: server-notification
               uri: lb://server-notification
               predicates:
-                - Path=/notification/**
+                - Path=/api/notification/**
               filters:
-                - RewritePath=/notification/(?<segment>.*), /$\{segment}
+                - RewritePath=/api/notification/(?<segment>.*), /$\{segment}
                 - TokenRelay=
             - id: server-notification-ws
               uri: lb://server-notification

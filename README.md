@@ -63,13 +63,13 @@ data-manager/
 | `crypto/crypto-support` | `crypto-support` | 加密支持类，提供密码编码器等 Spring Security 相关扩展。 |
 | `crypto/crypto-web` | `crypto-web` | Web 请求签名验证过滤器，如登录签名校验、随机数防重放校验。 |
 
-### modules/notification：系统通知
+### modules/notification：消息
 
 | 模块 | artifactId | 说明 |
 | --- | --- | --- |
-| `notification/notificationApi` | `notification-api` | 通知领域接口与 DTO，如 `NotificationService`、`NotificationQueryService`、`NotificationMessage`。 |
-| `notification/notificationImpl` | `notification-impl` | WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器实现。 |
-| `notification/notificationClient` | `notification-client` | 远程调用实现，业务服务引入后可通过接口向 `server-notification` 发送通知。 |
+| `notification/message` | `notification-message` | 消息领域接口与 DTO，如 `MessageService`、`MessageQueryService`、`Message`。 |
+| `notification/messageImpl` | `notification-messageImpl` | WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器实现。 |
+| `notification/messageClient` | `notification-messageClient` | 远程调用实现，业务服务引入后可通过接口向 `server-notification` 发送消息。 |
 
 ### services：可启动服务
 
@@ -79,7 +79,7 @@ data-manager/
 | `server-sso` | 9000 | OAuth2 授权服务器 |
 | `server-base` | 9001 | 基础业务服务 |
 | `server-job` | 9002 | 任务调度服务 |
-| `server-notification` | 9003 | 系统通知服务（WebSocket + 消息持久化） |
+| `server-notification` | 9003 | 消息服务（WebSocket + 消息持久化） |
 
 ### webs：Web 入口
 
@@ -87,38 +87,42 @@ data-manager/
 | --- | --- | --- |
 | `web-simple` | 8080 | 基于 Spring Cloud Gateway（WebMVC）+ OAuth2 Client + Thymeleaf 的示例入口 |
 
-## 系统通知使用说明
+## 消息服务使用说明
 
-业务服务发送通知：
+业务服务发送消息：
 
 ```xml
 <dependency>
     <groupId>com.cycads.manager</groupId>
-    <artifactId>notificationClient</artifactId>
+    <artifactId>notification-messageClient</artifactId>
     <version>${project.version}</version>
 </dependency>
 ```
 
 ```yaml
-notification:
+message:
   client:
     server: server-notification
 ```
 
 ```java
 @Autowired
-private NotificationService notificationService;
+private MessageService messageService;
 
-public void notifyUser(String userId) {
-    notificationService.sendToUser(userId, NotificationMessage.builder()
+public void sendToUser(String userId) {
+    messageService.send(Message.builder()
             .title("系统通知")
             .content("您有一条新消息")
-            .type(NotificationType.INFO)
+            .level(MessageLevel.INFO)
+            .targets(List.of(MessageTarget.builder()
+                    .type(MessageTargetType.USER)
+                    .value(userId)
+                    .build()))
             .build());
 }
 ```
 
-前端接收通知（SockJS + STOMP）：
+前端接收消息（SockJS + STOMP）：
 
 ```javascript
 const client = new StompJs.Client({
@@ -127,7 +131,7 @@ const client = new StompJs.Client({
   onConnect: () => {
     client.subscribe('/topic/notifications', msg => show(JSON.parse(msg.body)));
     client.subscribe('/user/queue/notifications', msg => show(JSON.parse(msg.body)));
-    fetch('/notification/api/notification/unread?roles=admin')
+    fetch('/api/notification/message/unread?roles=admin')
       .then(r => r.json()).then(list => list.forEach(show));
   }
 });
@@ -182,7 +186,7 @@ mvn -pl services/server-job spring-boot:run
 mvn -pl webs/web-simple spring-boot:run
 ```
 
-也可启动通知服务：
+也可启动消息服务：
 
 ```bash
 mvn -pl services/server-notification spring-boot:run

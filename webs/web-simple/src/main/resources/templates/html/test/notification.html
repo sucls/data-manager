@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head('系统通知测试 - 数据管理中心')}">
+<head th:replace="~{fragments/head :: head('消息测试 - 数据管理中心')}">
     <meta charset="UTF-8" />
-    <title>系统通知测试</title>
+    <title>消息测试</title>
 </head>
 <body>
 
@@ -15,8 +15,8 @@
             返回控制台
         </a>
     </div>
-    <h1 class="page-title">🔔 系统通知测试</h1>
-    <p class="page-subtitle">基于 WebSocket/STOMP 发送并接收实时通知，支持广播、用户、角色三种范围。</p>
+    <h1 class="page-title">🔔 消息测试</h1>
+    <p class="page-subtitle">基于 WebSocket/STOMP 发送并接收实时消息，支持广播、用户、角色等接收对象。</p>
 
     <div class="btn-row">
         <button class="btn btn-primary" id="connectBtn" type="button">连接 WebSocket</button>
@@ -28,40 +28,50 @@
         <div class="form-row">
             <div class="form-group">
                 <label>标题</label>
-                <input type="text" id="title" value="系统通知" required />
+                <input type="text" id="title" value="系统消息" required />
             </div>
             <div class="form-group">
-                <label>类型</label>
-                <select id="type">
+                <label>级别</label>
+                <select id="level">
                     <option value="INFO">INFO</option>
                     <option value="WARNING">WARNING</option>
                     <option value="ERROR">ERROR</option>
-                    <option value="SYSTEM">SYSTEM</option>
                 </select>
             </div>
         </div>
         <div class="form-group">
             <label>内容</label>
-            <textarea id="content" required>这是一条来自页面的测试通知。</textarea>
+            <textarea id="content" required>这是一条来自页面的测试消息。</textarea>
         </div>
         <div class="form-row">
             <div class="form-group">
-                <label>范围</label>
-                <select id="scope">
-                    <option value="ALL">广播</option>
-                    <option value="USER">指定用户</option>
-                    <option value="ROLE">指定角色</option>
+                <label>通道</label>
+                <select id="channel">
+                    <option value="SYSTEM">SYSTEM</option>
+                    <option value="SMS">SMS</option>
+                    <option value="EMAIL">EMAIL</option>
+                    <option value="PUSH">PUSH</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>目标（用户/角色 ID，广播可不填）</label>
-                <input type="text" id="target" placeholder="admin" />
+                <label>接收对象类型</label>
+                <select id="targetType">
+                    <option value="">广播</option>
+                    <option value="USER">指定用户</option>
+                    <option value="ROLE">指定角色</option>
+                    <option value="GROUP">指定用户组</option>
+                    <option value="ROLE_GROUP">指定角色组</option>
+                </select>
             </div>
         </div>
-        <button class="btn btn-primary" type="submit">发送通知</button>
+        <div class="form-group">
+            <label>目标 ID（广播可不填）</label>
+            <input type="text" id="targetValue" placeholder="admin" />
+        </div>
+        <button class="btn btn-primary" type="submit">发送消息</button>
     </form>
 
-    <h4 style="margin-top: 24px; font-size: 15px; color: var(--text-dark);">收到的通知</h4>
+    <h4 style="margin-top: 24px; font-size: 15px; color: var(--text-dark);">收到的消息</h4>
     <div class="notify-log" id="receivedList"></div>
 </main>
 
@@ -79,10 +89,13 @@
         const item = document.createElement('div');
         item.className = 'notify-item';
         const time = new Date().toLocaleString();
+        const targets = msg.targets && msg.targets.length
+            ? msg.targets.map(t => t.type + ':' + t.value).join(', ')
+            : 'ALL';
         item.innerHTML = '<div class="time">' + time + '</div>' +
             '<div><strong>' + (msg.title || '') + '</strong></div>' +
             '<div>' + (msg.content || '') + '</div>' +
-            '<div class="time">scope=' + (msg.scope || 'ALL') + ' type=' + (msg.type || '') + '</div>';
+            '<div class="time">level=' + (msg.level || '') + ' channel=' + (msg.channel || '') + ' targets=' + targets + '</div>';
         receivedList.appendChild(item);
         receivedList.scrollTop = receivedList.scrollHeight;
     }
@@ -116,15 +129,17 @@
 
     notifyForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        const targetType = document.getElementById('targetType').value;
+        const targetValue = document.getElementById('targetValue').value;
         const message = {
             title: document.getElementById('title').value,
             content: document.getElementById('content').value,
-            type: document.getElementById('type').value,
-            scope: document.getElementById('scope').value,
-            target: document.getElementById('target').value || null,
+            level: document.getElementById('level').value,
+            channel: document.getElementById('channel').value,
+            targets: targetType ? [{ type: targetType, value: targetValue }] : [],
             sender: 'web-index'
         };
-        fetch('/notification/internal/notification/send', {
+        fetch('/notification/api/notification/send', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message)
         }).then(function (res) {
             statusEl.textContent = res.ok ? '状态：发送成功' : '状态：发送失败 HTTP ' + res.status;

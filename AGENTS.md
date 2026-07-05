@@ -23,7 +23,7 @@
   - MapStruct + Lombok + Therapi Runtime Javadoc
   - Druid 连接池、Jasypt 配置加密、BouncyCastle 国密/加解密
 
-项目定位是一个**数据管理后台**，采用微服务拆分：注册中心、SSO 授权服务、基础业务服务、任务调度服务、系统通知服务，以及一个基于 Spring Cloud Gateway 的 Web 入口示例。
+项目定位是一个**数据管理后台**，采用微服务拆分：注册中心、SSO 授权服务、基础业务服务、任务调度服务、消息服务，以及一个基于 Spring Cloud Gateway 的 Web 入口示例。
 
 ---
 
@@ -93,10 +93,10 @@ data-manager/
   - `crypto-jpa`：JPA 字段加密 AOP
   - `crypto-web`：Web 签名过滤器
 
-- **notification**：系统通知
-  - `notificationApi`：通知领域接口与 DTO（`NotificationService`、`NotificationMessage` 等）
-  - `notificationImpl`：WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器
-  - `notificationClient`：远程调用实现，供业务服务向 `server-notification` 发送通知
+- **notification**：消息（子模块已重命名为 message / messageImpl / messageClient；artifactId 前缀为 `notification-`）
+  - `message`：`notification-message`，消息领域接口与 DTO（`MessageService`、`Message` 等）
+  - `messageImpl`：`notification-messageImpl`，WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器
+  - `messageClient`：`notification-messageClient`，远程调用实现，供业务服务向 `server-notification` 发送消息
 
 ### 2.3 services（可启动服务）
 
@@ -108,7 +108,7 @@ data-manager/
 | `server-sso` | 9000 | OAuth2 授权服务器 + 用户身份服务 | `sso-auth-server`、`auth-identityImpl`、Thymeleaf、Redis Session |
 | `server-base` | 9001 | 基础业务服务 | `security-server`、`base-codemapImpl`、`base-configImpl` |
 | `server-job` | 9002 | Quartz 任务调度服务 | `job-quartzImpl` |
-| `server-notification` | 9003 | 系统通知服务（WebSocket + 消息持久化） | `notificationImpl`、`sso-auth-resource` |
+| `server-notification` | 9003 | 消息服务（WebSocket + 消息持久化） | `notification-messageImpl`、`sso-auth-resource` |
 
 ### 2.4 webs（Web 入口）
 

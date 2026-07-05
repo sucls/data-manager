@@ -13,8 +13,8 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>notificationApi</module>
-        <module>notificationImpl</module>
-        <module>notificationClient</module>
+        <module>message</module>
+        <module>messageImpl</module>
+        <module>messageClient</module>
     </modules>
 </project>
