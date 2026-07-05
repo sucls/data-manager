@@ -94,7 +94,7 @@ data-manager/
 ```xml
 <dependency>
     <groupId>com.cycads.manager</groupId>
-    <artifactId>notification-client</artifactId>
+    <artifactId>notificationClient</artifactId>
     <version>${project.version}</version>
 </dependency>
 ```
@@ -102,7 +102,7 @@ data-manager/
 ```yaml
 notification:
   client:
-    server-url: http://127.0.0.1:9003
+    server: server-notification
 ```
 
 ```java

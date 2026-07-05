@@ -11,7 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class NotificationClientProperties {
 
     /**
-     * 通知服务基础地址
+     * 通知服务在注册中心的服务名，默认 server-notification
      */
-    private String serverUrl = "http://127.0.0.1:9003";
+    private String server = "server-notification";
 }
