@@ -59,7 +59,7 @@
                     <option value="">广播</option>
                     <option value="USER">指定用户</option>
                     <option value="ROLE">指定角色</option>
-                    <option value="GROUP">指定用户组</option>
+                    <option value="USER_GROUP">指定用户组</option>
                     <option value="ROLE_GROUP">指定角色组</option>
                 </select>
             </div>
@@ -139,7 +139,7 @@
             targets: targetType ? [{ type: targetType, value: targetValue }] : [],
             sender: 'web-index'
         };
-        fetch('/notification/api/notification/send', {
+        fetch('/api/notification/internal/message/send', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(message)
         }).then(function (res) {
             statusEl.textContent = res.ok ? '状态：发送成功' : '状态：发送失败 HTTP ' + res.status;
