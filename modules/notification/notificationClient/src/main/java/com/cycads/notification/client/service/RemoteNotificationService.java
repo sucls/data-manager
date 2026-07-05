@@ -39,7 +39,7 @@ public class RemoteNotificationService implements NotificationService {
 
     @Override
     public void sendToUser(String userId, NotificationMessage message) {
-        String url = UriComponentsBuilder.fromHttpUrl(baseUrl())
+        String url = UriComponentsBuilder.fromPath(baseUrl())
                 .path("/internal/notification/send-to-user")
                 .queryParam("userId", userId)
                 .toUriString();
@@ -55,7 +55,7 @@ public class RemoteNotificationService implements NotificationService {
 
     @Override
     public void sendToRole(String roleId, NotificationMessage message) {
-        String url = UriComponentsBuilder.fromHttpUrl(baseUrl())
+        String url = UriComponentsBuilder.fromPath(baseUrl())
                 .path("/internal/notification/send-to-role")
                 .queryParam("roleId", roleId)
                 .toUriString();

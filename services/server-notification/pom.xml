@@ -36,7 +36,7 @@
 
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>notification-impl</artifactId>
+            <artifactId>notificationImpl</artifactId>
             <version>${project.version}</version>
         </dependency>
     </dependencies>

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Collection;
 
 /**
- * 通知内部接口（供 notification-client 调用）
+ * 通知内部接口（供 notificationClient 调用）
  */
 @RestController
 @RequestMapping("/internal/notification")

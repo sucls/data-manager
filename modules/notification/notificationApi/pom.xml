@@ -9,6 +9,6 @@
         <version>${revision}</version>
     </parent>
 
-    <artifactId>notification-api</artifactId>
+    <artifactId>notificationApi</artifactId>
     <packaging>jar</packaging>
 </project>
