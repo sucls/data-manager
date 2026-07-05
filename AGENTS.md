@@ -94,7 +94,7 @@ data-manager/
   - `crypto-web`：Web 签名过滤器
 
 - **notification**：系统通知
-  - `notificationApi`：通知领域接口与 DTO（`NotificationService`、`NotificationMessage` 等）
+  - `notification`：通知领域接口与 DTO（`NotificationService`、`NotificationMessage` 等）
   - `notificationImpl`：WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器
   - `notificationClient`：远程调用实现，供业务服务向 `server-notification` 发送通知
 

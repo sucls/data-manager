@@ -67,7 +67,7 @@ data-manager/
 
 | 模块 | artifactId | 说明 |
 | --- | --- | --- |
-| `notification/notificationApi` | `notificationApi` | 通知领域接口与 DTO，如 `NotificationService`、`NotificationQueryService`、`NotificationMessage`。 |
+| `notification/notification` | `notification` | 通知领域接口与 DTO，如 `NotificationService`、`NotificationQueryService`、`NotificationMessage`。 |
 | `notification/notificationImpl` | `notificationImpl` | WebSocket/STOMP 推送、JPA 持久化、离线补偿、REST 控制器实现。 |
 | `notification/notificationClient` | `notificationClient` | 远程调用实现，业务服务引入后可通过接口向 `server-notification` 发送通知。 |
 

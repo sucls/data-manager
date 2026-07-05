@@ -15,7 +15,7 @@
     <dependencies>
         <dependency>
             <groupId>com.cycads.manager</groupId>
-            <artifactId>notificationApi</artifactId>
+            <artifactId>notification</artifactId>
             <version>${project.version}</version>
         </dependency>
 
