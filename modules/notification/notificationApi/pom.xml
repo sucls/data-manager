@@ -9,7 +9,7 @@
         <version>${revision}</version>
     </parent>
 
-    <artifactId>notification</artifactId>
+    <artifactId>notification-api</artifactId>
     <packaging>jar</packaging>
 
     <dependencies>
