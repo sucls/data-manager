@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1976D2"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#F57C00"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#7B1FA2"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#00838F"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#666"/>
+    </marker>
+    <filter id="shadow-sm">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="1100" height="60" rx="0" fill="#1a1a2e"/>
+  <text x="550" y="38" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">数据管理系统 — 全流程架构</text>
+
+  <!-- ============================================================ -->
+  <!-- 第1行：数据生产 -->
+  <!-- ============================================================ -->
+  <rect x="30" y="80" width="1040" height="170" rx="10" fill="#F0F8FF" stroke="#1976D2" stroke-width="1"/>
+  <rect x="30" y="80" width="1040" height="32" rx="10" fill="#1976D2"/>
+  <rect x="30" y="100" width="1040" height="12" fill="#1976D2"/>
+  <text x="50" y="102" fill="#fff" font-size="14" font-weight="700">01 · 数据生产</text>
+
+  <!-- 元数据 -->
+  <rect x="50" y="125" width="300" height="105" rx="8" fill="#fff" stroke="#42A5F5" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="50" y="125" width="300" height="26" rx="8" fill="#E3F2FD"/>
+  <rect x="50" y="143" width="300" height="8" fill="#E3F2FD"/>
+  <text x="200" y="143" text-anchor="middle" fill="#1565C0" font-size="12" font-weight="700">元数据管理</text>
+  <text x="65" y="170" fill="#444" font-size="11">⋄ 维度 (Dimension) — string/number/date</text>
+  <text x="65" y="190" fill="#444" font-size="11">⋄ 度量 (Measure) — 聚合/单位/精度</text>
+  <text x="65" y="210" fill="#444" font-size="11">⋄ 目录 (Catalog) — 多级分类</text>
+
+  <!-- 箭头 -->
+  <line x1="350" y1="178" x2="385" y2="178" stroke="#1976D2" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 采集设计 -->
+  <rect x="395" y="125" width="300" height="105" rx="8" fill="#fff" stroke="#FF7043" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="395" y="125" width="300" height="26" rx="8" fill="#FFF3E0"/>
+  <rect x="395" y="143" width="300" height="8" fill="#FFF3E0"/>
+  <text x="545" y="143" text-anchor="middle" fill="#E65100" font-size="12" font-weight="700">采集工具设计</text>
+  <text x="410" y="170" fill="#555" font-size="11">📋 表单式采集 — x-data-spreadsheet</text>
+  <text x="410" y="190" fill="#555" font-size="11">📝 问卷 — SurveyJS</text>
+  <text x="410" y="210" fill="#555" font-size="11">📊 Excel采集 — 模板+在线填写</text>
+
+  <!-- 箭头 -->
+  <line x1="695" y1="178" x2="730" y2="178" stroke="#1976D2" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 采集/导入 -->
+  <rect x="740" y="125" width="310" height="105" rx="8" fill="#fff" stroke="#66BB6A" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="740" y="125" width="310" height="26" rx="8" fill="#E8F5E9"/>
+  <rect x="740" y="143" width="310" height="8" fill="#E8F5E9"/>
+  <text x="895" y="143" text-anchor="middle" fill="#2E7D32" font-size="12" font-weight="700">数据采集与导入</text>
+  <text x="755" y="170" fill="#444" font-size="11">⬆ 在线采集 — 按类型动态渲染</text>
+  <text x="755" y="190" fill="#444" font-size="11">📁 文件导入 — Excel / CSV / JSON</text>
+  <text x="755" y="210" fill="#444" font-size="11">📦 统一存储 — CollectedData</text>
+
+  <!-- 主箭头 ①→② -->
+  <line x1="550" y1="250" x2="550" y2="283" stroke="#666" stroke-width="2.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- ============================================================ -->
+  <!-- 第2行：数据管理 + 数据集 -->
+  <!-- ============================================================ -->
+  <rect x="30" y="293" width="1040" height="130" rx="10" fill="#FFF8E1" stroke="#F57C00" stroke-width="1"/>
+  <rect x="30" y="293" width="1040" height="32" rx="10" fill="#F57C00"/>
+  <rect x="30" y="313" width="1040" height="12" fill="#F57C00"/>
+  <text x="50" y="315" fill="#fff" font-size="14" font-weight="700">02 · 数据管理</text>
+
+  <rect x="50" y="338" width="320" height="70" rx="8" fill="#fff" stroke="#FFB74D" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="150" y="361" text-anchor="middle" fill="#E65100" font-size="12" font-weight="700">数据列表 &amp; 状态管理</text>
+  <text x="65" y="385" fill="#555" font-size="11">DataTable + 状态筛选（草稿→审查→批准→发布→归档）</text>
+
+  <line x1="370" y1="373" x2="405" y2="373" stroke="#F57C00" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="415" y="338" width="280" height="70" rx="8" fill="#fff" stroke="#FFB74D" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="495" y="361" text-anchor="middle" fill="#E65100" font-size="12" font-weight="700">数据清洗 &amp; 归档</text>
+  <text x="430" y="385" fill="#555" font-size="11">清洗规则（去重/格式化/替换/填充）+ 归档策略</text>
+
+  <line x1="695" y1="373" x2="730" y2="373" stroke="#F57C00" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="740" y="338" width="310" height="70" rx="8" fill="#fff" stroke="#FFB74D" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="840" y="361" text-anchor="middle" fill="#E65100" font-size="12" font-weight="700">数据集</text>
+  <text x="755" y="385" fill="#555" font-size="11">选择数据源 → 配置列 → 发布 → 版本管理（快照/回退）</text>
+
+  <!-- 主箭头 ②→③ -->
+  <line x1="550" y1="423" x2="550" y2="460" stroke="#666" stroke-width="2.5" marker-end="url(#arrow-gray)"/>
+
+  <!-- ============================================================ -->
+  <!-- 第3行：数据模型 + 适配器 | 数据可视化 -->
+  <!-- ============================================================ -->
+  <rect x="30" y="470" width="500" height="195" rx="10" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="1"/>
+  <rect x="30" y="470" width="500" height="32" rx="10" fill="#7B1FA2"/>
+  <rect x="30" y="490" width="500" height="12" fill="#7B1FA2"/>
+  <text x="50" y="492" fill="#fff" font-size="14" font-weight="700">03-04 · 数据模型 + 数据适配器</text>
+
+  <rect x="50" y="515" width="220" height="65" rx="8" fill="#fff" stroke="#CE93D8" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="110" y="538" text-anchor="middle" fill="#6A1B9A" font-size="12" font-weight="700">数据模型</text>
+  <text x="65" y="558" fill="#555" font-size="11">字段映射（dataset→model）</text>
+  <text x="65" y="574" fill="#555" font-size="11">计算字段（表达式引擎）</text>
+
+  <line x1="270" y1="548" x2="305" y2="548" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arrow-purple)"/>
+
+  <rect x="315" y="515" width="195" height="65" rx="8" fill="#fff" stroke="#CE93D8" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="365" y="538" text-anchor="middle" fill="#6A1B9A" font-size="12" font-weight="700">数据适配器</text>
+  <text x="330" y="558" fill="#555" font-size="11">类型转换（string↔number）</text>
+  <text x="330" y="574" fill="#555" font-size="11">格式转换（JSON↔CSV）</text>
+
+  <rect x="50" y="595" width="460" height="55" rx="8" fill="#EDE7F6" stroke="#B39DDB" stroke-width="1" filter="url(#shadow-sm)"/>
+  <text x="280" y="616" text-anchor="middle" fill="#4A148C" font-size="11" font-weight="700">插件式注册表</text>
+  <text x="65" y="636" fill="#555" font-size="10">采集类型·register(CollectionTypePlugin) · 适配器·register(DataAdapter) · 均可自定义扩展</text>
+
+  <!-- 右列：数据可视化 -->
+  <rect x="570" y="470" width="500" height="195" rx="10" fill="#E0F7FA" stroke="#00838F" stroke-width="1"/>
+  <rect x="570" y="470" width="500" height="32" rx="10" fill="#00838F"/>
+  <rect x="570" y="490" width="500" height="12" fill="#00838F"/>
+  <text x="590" y="492" fill="#fff" font-size="14" font-weight="700">05 · 数据可视化</text>
+
+  <rect x="590" y="515" width="150" height="55" rx="8" fill="#fff" stroke="#4DD0E1" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="665" y="538" text-anchor="middle" fill="#00838F" font-size="12" font-weight="700">📊 数据表格</text>
+  <text x="600" y="558" fill="#555" font-size="11">列配置 + DataTable</text>
+
+  <rect x="755" y="515" width="150" height="55" rx="8" fill="#fff" stroke="#4DD0E1" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="830" y="538" text-anchor="middle" fill="#00838F" font-size="12" font-weight="700">📈 数据图表</text>
+  <text x="765" y="558" fill="#555" font-size="11">7 种图表 + 字段映射</text>
+
+  <rect x="920" y="515" width="130" height="55" rx="8" fill="#fff" stroke="#4DD0E1" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="985" y="538" text-anchor="middle" fill="#00838F" font-size="12" font-weight="700">🗺️ 地图</text>
+  <text x="930" y="558" fill="#555" font-size="11">散点/热力/区域</text>
+
+  <line x1="530" y1="548" x2="585" y2="548" stroke="#00838F" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- 大屏设计器 -->
+  <rect x="590" y="585" width="460" height="65" rx="8" fill="#B2EBF2" stroke="#00838F" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <text x="820" y="608" text-anchor="middle" fill="#006064" font-size="13" font-weight="700">🖥️ 大屏设计器 DashboardBuilder</text>
+  <text x="605" y="630" fill="#444" font-size="11">组件面板（表格/图表/地图/指标卡/文本/图片）→ 网格画布 → Widget配置 → 全屏预览</text>
+  <text x="605" y="644" fill="#777" font-size="10">Widget 组件库：TableWidget | ChartWidget | MapWidget | MetricWidget | TextWidget | ImageWidget</text>
+
+  <!-- 底部 -->
+  <rect x="30" y="678" width="1040" height="36" rx="8" fill="#263238"/>
+  <text x="550" y="700" text-anchor="middle" fill="#90A4AE" font-size="11">数据流向：元数据 → 采集设计 → 采集/导入 → 数据管理 → 数据集 → 数据模型/适配器 → 可视化 → 大屏</text>
+</svg>

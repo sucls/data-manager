@@ -1,0 +1,14 @@
+[
+	{ "query": "帮我给 web-manager 加一个用户管理页面", "should_trigger": true },
+	{ "query": "UserFormDialog 里怎么接入 code-map 下拉？", "should_trigger": true },
+	{ "query": "DataTable 列我想显示状态文字，用 codemap 怎么配？", "should_trigger": true },
+	{ "query": "跑一下 web-manager 的 lint 和 build", "should_trigger": true },
+	{ "query": "FieldRadio 怎么绑定 onChange 事件？", "should_trigger": true },
+	{ "query": "在 web-manager 里新增一个 SvelteKit 路由展示用户列表", "should_trigger": true },
+	{ "query": "帮我写一个 Python 脚本处理 Excel", "should_trigger": false },
+	{ "query": "React 项目里怎么实现 useState？", "should_trigger": false },
+	{ "query": "Next.js 的 API route 怎么写？", "should_trigger": false },
+	{ "query": "用 Vue 3 写个表格组件", "should_trigger": false },
+	{ "query": "Svelte 4 的 onMount 怎么用？", "should_trigger": false },
+	{ "query": "Tailwind CSS 的 grid 布局怎么用？", "should_trigger": false }
+]
