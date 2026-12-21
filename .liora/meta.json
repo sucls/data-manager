@@ -1,0 +1,55 @@
+{
+  "schema": "liora.project/v1",
+  "name": "data-manager",
+  "tagline": "前后端一体的数据管理平台：Spring Cloud 微服务后台 + SvelteKit 管理界面",
+  "category": "全栈工程",
+  "featured": true,
+  "highlights": [
+    "后台微服务架构：Spring Boot 4.1 / Spring Cloud 2025.1.2，含 Eureka 注册中心、Gateway（WebMVC）与 LoadBalancer 服务治理",
+    "统一身份认证：基于 Spring Authorization Server 的 OAuth2 / JWT SSO，含 server-sso 授权服务与请求签名、防重放校验",
+    "六大业务能力：数据生产、数据管理、数据集、数据模型、数据适配器、数据可视化，覆盖数据全生命周期",
+    "前台管理界面：SvelteKit 2 + Svelte 5（Runes）+ TypeScript + Tailwind CSS v4 + shadcn-svelte，静态站点输出",
+    "通用工具链：EasyExcel/POI 导入导出、Lucene 中文全文检索、字段级 JPA 加密（@EncryptField）、WebSocket 消息推送与离线补偿",
+    "工程质量：Maven 多模块 + CI Friendly 版本、字段审计与统一响应、Playwright E2E 测试"
+  ],
+  "stack": [
+    "Java 17",
+    "Spring Boot 4.1",
+    "Spring Cloud 2025.1.2",
+    "Spring Security",
+    "Spring Authorization Server",
+    "Spring Data JPA",
+    "PostgreSQL",
+    "Redis",
+    "Eureka",
+    "Spring Cloud Gateway",
+    "Thymeleaf",
+    "Maven",
+    "SvelteKit 2",
+    "Svelte 5",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "shadcn-svelte",
+    "Vite 8",
+    "Playwright"
+  ],
+  "quickStart": "```bash\n# 前置：JDK 17、Maven 3.9+、PostgreSQL、Redis、Node 20+\n\n# 1) 全量编译\nmvn clean install -DskipTests\n\n# 2) 依次启动后台服务（先在 env/.env 配置数据源与 Redis）\nmvn -pl services/server-registry spring-boot:run   # 注册中心 :8761\nmvn -pl services/server-sso spring-boot:run        # SSO :9000\nmvn -pl services/server-base spring-boot:run       # 基础业务 :9001\nmvn -pl webs/web-simple spring-boot:run            # Web 入口 :8080\n\n# 3) 启动前台管理界面\ncd ui && npm install && npm run dev\n```\n\n环境变量模板见 `env/` 与 `ui/.env.example`；敏感配置（数据源口令等）已由 `.gitignore` 忽略。",
+  "links": [
+    {
+      "label": "前台需求文档",
+      "url": "https://github.com/sucls/data-manager/blob/master/ui/docs/requirements.md"
+    },
+    {
+      "label": "前台开发文档",
+      "url": "https://github.com/sucls/data-manager/blob/master/ui/docs/development.md"
+    },
+    {
+      "label": "架构说明",
+      "url": "https://github.com/sucls/data-manager/blob/master/ui/docs/architecture-diagram.md"
+    }
+  ],
+  "screenshots": [],
+  "url": "https://github.com/sucls/data-manager",
+  "language": "Java",
+  "topics": ["spring-cloud", "spring-security", "sveltekit", "data-platform"]
+}
