@@ -48,7 +48,13 @@
       "url": "https://github.com/sucls/data-manager/blob/master/ui/docs/architecture-diagram.md"
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    {"file": "01-dashboard.png", "caption": "数据可视化：拖拽式大屏设计器，集成表格、图表、地图与指标卡"},
+    {"file": "02-metadata.png", "caption": "元数据管理：维度定义与检索，支持数据类型与状态治理"},
+    {"file": "03-management.png", "caption": "数据管理：采集数据列表、清洗与归档"},
+    {"file": "04-datasets.png", "caption": "数据集管理：已发布数据集的资产视图"},
+    {"file": "05-adapters.png", "caption": "数据适配器：多源接入配置"}
+  ],
   "url": "https://github.com/sucls/data-manager",
   "language": "Java",
   "topics": ["spring-cloud", "spring-security", "sveltekit", "data-platform"]
